@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Guinea Pig Weight Checker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <div class="card">
+      <div class="header">
+        <div class="logo-circle" aria-hidden="true">
+          <!-- Simple guinea pig logo (inline SVG) -->
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 80 80"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- Body -->
+            <ellipse cx="42" cy="45" rx="24" ry="18" fill="#f6b98b" />
+            <!-- Back patch -->
+            <ellipse cx="53" cy="45" rx="12" ry="10" fill="#e0905d" />
+            <!-- Head -->
+            <circle cx="30" cy="38" r="13" fill="#f6b98b" />
+            <!-- Face patch -->
+            <path
+              d="M26 27 Q35 30 37 39 Q35 45 27 46 Q21 41 22 34 Z"
+              fill="#ffffff"
+            />
+            <!-- Ear -->
+            <circle cx="23" cy="28" r="5" fill="#e0905d" />
+            <circle cx="23" cy="28" r="3" fill="#f9c7a0" />
+            <!-- Eye -->
+            <circle cx="33" cy="37" r="2.2" fill="#3a2b2b" />
+            <!-- Nose -->
+            <circle cx="28" cy="42" r="1.7" fill="#c45d6f" />
+            <!-- Mouth -->
+            <path
+              d="M28 43 Q29 45 30 45"
+              stroke="#c45d6f"
+              stroke-width="1.2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M28 43 Q27 45 26 45"
+              stroke="#c45d6f"
+              stroke-width="1.2"
+              stroke-linecap="round"
+            />
+            <!-- Whiskers -->
+            <path
+              d="M29 41 L23 40"
+              stroke="#8a5a4a"
+              stroke-width="1"
+              stroke-linecap="round"
+            />
+            <path
+              d="M29 43 L22 43"
+              stroke="#8a5a4a"
+              stroke-width="1"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <div class="title-wrap">
+          <h1>Guinea Pig Weight Checker</h1>
+          <div class="subtitle">
+            Different rules for babies (&lt; 6 months) and adults (6+ months).
+          </div>
+          <div class="chip">
+            <span class="chip-dot"></span>
+            <span>Health helper</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="pigForm">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="e.g. Bella" />
+        </div>
+
+        <div class="field">
+          <label for="ageMonths">Age (months)</label>
+          <input
+            id="ageMonths"
+            type="number"
+            min="0"
+            step="0.1"
+            placeholder="e.g. 4.5"
+            required
+          />
+          <div class="hint">
+            Use months (e.g. 0.5 for ~2 weeks, 6 for half a year, 12 for 1
+            year).
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="weight">Weight (grams)</label>
+          <input
+            id="weight"
+            type="number"
+            min="0"
+            step="1"
+            placeholder="e.g. 950"
+            required
+          />
+          <div id="weightError" class="error"></div>
+        </div>
+
+        <button type="submit">Check Weight</button>
+      </form>
+
+      <div id="result" class="result"></div>
+
+      <div class="info">
+        <span>Adults:</span> normal range 800–1500 g (average 900–1300 g).
+        <span>Babies (&lt; 6 months):</span> uses 20–30 g weekly gain as a
+        guide; being lively, eating, and not losing weight is always most
+        important.
+      </div>
+    </div>
+  </body>
+</html>
